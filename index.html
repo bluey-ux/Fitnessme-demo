@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102a20">
+  <title>FitnessMe — Your daily wellness</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home">Fitness<span>Me</span></a>
+    <span class="tagline">Your daily wellness dashboard</span>
+  </header>
+
+  <main class="container" id="home">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">YOUR WELLNESS, AT A GLANCE</p>
+        <h1>Take care of<br><span>your tomorrow.</span></h1>
+        <p>Keep an eye on everyday movement, hydration and heart rate. Small, steady habits matter.</p>
+      </div>
+      <div class="hero-mark" aria-hidden="true">🌿</div>
+    </section>
+
+    <section class="dashboard-grid" aria-label="Wellness tools">
+      <article class="tool-card steps-card">
+        <div class="card-heading"><span class="icon">👟</span><span class="badge">PHONE MOTION SENSOR</span></div>
+        <h2>Step counter</h2>
+        <p class="muted">Keep your phone with you and start a session. Counting works while this page stays open.</p>
+        <div class="big-reading"><strong id="steps-value">0</strong><span>steps today</span></div>
+        <div class="sensor-actions">
+          <button id="start-steps" type="button">▶ Start counting</button>
+          <button id="stop-steps" class="secondary-button" type="button" disabled>Pause</button>
+        </div>
+        <p class="sensor-status" id="steps-status">Step sensor is off.</p>
+        <p class="small-note">This is an experimental estimate from your phone's motion sensor, not a medical-grade pedometer. It may miss or miscount steps.</p>
+      </article>
+
+      <article class="tool-card heart-card">
+        <div class="card-heading"><span class="icon">❤️</span><span class="badge">BLUETOOTH HEART SENSOR</span></div>
+        <h2>Heart rate</h2>
+        <p class="muted">Connect a compatible Bluetooth heart-rate monitor to receive live readings.</p>
+        <div class="heart-reading"><strong id="heart-value">—</strong><span>BPM</span></div>
+        <div class="sensor-actions">
+          <button id="connect-heart" type="button">Connect monitor</button>
+          <button id="disconnect-heart" class="secondary-button" type="button" disabled>Disconnect</button>
+        </div>
+        <p class="sensor-status" id="heart-status">No heart-rate monitor connected.</p>
+        <p class="small-note">Requires a Bluetooth Low Energy monitor that supports the standard Heart Rate Service, and a browser with Web Bluetooth support. This app cannot measure your pulse by itself.</p>
+      </article>
+
+      <article class="tool-card water-card">
+        <div class="card-heading"><span class="icon">💧</span><span class="badge">HYDRATION</span></div>
+        <h2>Drink water</h2>
+        <p class="muted">Keep a simple count of the glasses you've had today.</p>
+        <div class="water-reading"><strong id="water-value">0</strong><span>glasses today</span></div>
+        <div class="water-actions">
+          <button id="add-water" type="button">＋ Add a glass</button>
+          <button id="remove-water" class="secondary-button" type="button">Undo</button>
+        </div>
+        <div class="reminder-box">
+          <label for="reminder-select">Reminder interval</label>
+          <select id="reminder-select">
+            <option value="0">Off</option>
+            <option value="30">Every 30 minutes</option>
+            <option value="60" selected>Every hour</option>
+            <option value="90">Every 90 minutes</option>
+            <option value="120">Every 2 hours</option>
+          </select>
+          <button id="enable-reminders" class="secondary-button" type="button">Enable reminders</button>
+          <p class="small-note" id="reminder-status">Reminders work while this page stays open.</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="privacy-note">
+      <span>🔒</span>
+      <p>Your entries are saved in this browser on this device. There is no account or login.</p>
+    </section>
+  </main>
+
+  <footer><strong>FitnessMe</strong><span>Move gently. Stay hydrated. Take breaks when you need them.</span></footer>
+  <div id="status-message" class="sr-only" role="status" aria-live="polite"></div>
+</body>
+</html>
