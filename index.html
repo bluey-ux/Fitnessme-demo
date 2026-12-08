@@ -1,124 +1,85 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#102a20">
   <meta name="description" content="Simple everyday tools for movement, hydration and wellbeing.">
   <title>FitnessMe — Small steps, steady habits</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="style.css"><script src="script.js" defer></script>
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="#home" aria-label="FitnessMe home">
-      <svg class="brand-mark" viewBox="0 0 48 48" role="img" aria-label="FitnessMe logo">
-        <rect width="48" height="48" rx="15" fill="#BDE8C9"/>
-        <path d="M14 33V15h19M14 24h14" fill="none" stroke="#14563B" stroke-width="4" stroke-linecap="round"/>
-        <path d="M27 31c0-7 4-12 11-14-1 7-5 12-11 14Z" fill="#3A9B68"/>
-        <path d="M27 31c2-4 5-7 9-10" fill="none" stroke="#14563B" stroke-width="1.8" stroke-linecap="round"/>
-      </svg>
-      <span>Fitness<span class="brand-accent">Me</span></span>
-    </a>
-    <span class="topbar-note">A little care, every day</span>
-  </header>
+<header class="topbar">
+  <a class="brand" href="#home" aria-label="FitnessMe home">
+    <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="15" fill="#BDE8C9"/><path d="M14 33V15h19M14 24h14" fill="none" stroke="#14563B" stroke-width="4" stroke-linecap="round"/><path d="M27 31c0-7 4-12 11-14-1 7-5 12-11 14Z" fill="#3A9B68"/></svg>
+    <span>Fitness<span class="brand-accent">Me</span></span>
+  </a>
+  <span class="topbar-note">A little care, every day</span>
+</header>
+<main id="home">
+  <section class="welcome-screen" id="welcome-screen">
+    <div class="welcome-logo" aria-hidden="true"><svg viewBox="0 0 120 120"><rect x="4" y="4" width="112" height="112" rx="36" fill="#DDF3E3"/><path d="M34 82V36h49M34 59h36" fill="none" stroke="#14563B" stroke-width="9" stroke-linecap="round"/><path d="M67 79c0-19 10-32 31-37-3 20-14 33-31 37Z" fill="#48A978"/></svg></div>
+    <p class="eyebrow">WELCOME TO FITNESSME</p>
+    <h1>Small steps.<br><span>Steady habits.</span></h1>
+    <p class="welcome-copy">A calmer space to keep up with movement, water breaks and everyday wellbeing.</p>
+    <button class="primary-button welcome-button" id="enter-app" type="button">Explore FitnessMe <span>→</span></button>
+    <p class="welcome-footnote">No account needed · Your entries stay on this device</p>
+  </section>
 
-  <main id="home">
-    <section class="welcome-screen" id="welcome-screen">
-      <div class="welcome-logo" aria-hidden="true">
-        <svg viewBox="0 0 120 120">
-          <rect x="4" y="4" width="112" height="112" rx="36" fill="#DDF3E3"/>
-          <path d="M34 82V36h49M34 59h36" fill="none" stroke="#14563B" stroke-width="9" stroke-linecap="round"/>
-          <path d="M67 79c0-19 10-32 31-37-3 20-14 33-31 37Z" fill="#48A978"/>
-          <path d="M68 79c5-10 13-19 25-28" fill="none" stroke="#14563B" stroke-width="3" stroke-linecap="round"/>
-        </svg>
+  <section class="dashboard" id="dashboard" hidden>
+    <div class="dashboard-heading">
+      <div><p class="eyebrow">YOUR WELLNESS SPACE</p><h1 id="slide-heading">Move a little.</h1><p class="dashboard-intro" id="slide-intro">Every small step counts. Start with a gentle movement check-in.</p></div>
+      <div class="progress-pill"><span class="progress-dot"></span><span id="progress-label">01 / 03</span></div>
+    </div>
+
+    <div class="slide-shell">
+      <div class="slide-track" id="slide-track">
+        <section class="feature-slide slide-steps" aria-label="Step counter">
+          <div class="slide-art art-steps" aria-hidden="true"><span class="art-orbit orbit-one"></span><span class="art-orbit orbit-two"></span><span class="art-emoji">👟</span><span class="art-caption">KEEP MOVING</span></div>
+          <article class="tool-card">
+            <div class="card-heading"><span class="badge">01 · MOVEMENT</span><span class="mini-icon">✦</span></div>
+            <h2>Step counter</h2><p class="muted">Keep your phone with you and start a session. Counting works while this page stays open.</p>
+            <div class="big-reading"><strong id="steps-value">0</strong><span>steps today</span></div>
+            <div class="sensor-actions"><button id="start-steps" class="primary-button" type="button">▶ Start counting</button><button id="stop-steps" class="secondary-button" type="button" disabled>Pause</button></div>
+            <p class="sensor-status" id="steps-status">Step sensor is off.</p>
+            <p class="small-note">Experimental estimate from your phone's motion sensor. It may miss or miscount steps.</p>
+          </article>
+        </section>
+
+        <section class="feature-slide slide-water" aria-label="Water tracker">
+          <div class="slide-art art-water" aria-hidden="true"><span class="art-orbit orbit-one"></span><span class="art-orbit orbit-two"></span><span class="art-emoji">💧</span><span class="art-caption">PAUSE & REFRESH</span></div>
+          <article class="tool-card">
+            <div class="card-heading"><span class="badge">02 · HYDRATION</span><span class="mini-icon">✦</span></div>
+            <h2>Drink water</h2><p class="muted">Keep a simple count of the glasses you've had today.</p>
+            <div class="water-reading"><strong id="water-value">0</strong><span>glasses today</span></div>
+            <div class="water-actions"><button id="add-water" class="primary-button" type="button">＋ Add a glass</button><button id="remove-water" class="secondary-button" type="button">Undo</button></div>
+            <div class="reminder-box"><label for="reminder-select">Reminder interval</label><select id="reminder-select"><option value="0">Off</option><option value="30">Every 30 minutes</option><option value="60" selected>Every hour</option><option value="90">Every 90 minutes</option><option value="120">Every 2 hours</option></select><button id="enable-reminders" class="secondary-button" type="button">Enable reminders</button><p class="small-note" id="reminder-status">Reminders work while this page stays open.</p></div>
+          </article>
+        </section>
+
+        <section class="feature-slide slide-heart" aria-label="Heart rate monitor">
+          <div class="slide-art art-heart" aria-hidden="true"><span class="art-orbit orbit-one"></span><span class="art-orbit orbit-two"></span><span class="art-emoji">♡</span><span class="art-caption">CHECK IN WITH YOU</span></div>
+          <article class="tool-card">
+            <div class="card-heading"><span class="badge">03 · HEART RATE</span><span class="mini-icon">✦</span></div>
+            <h2>Heart rate monitor</h2><p class="muted">Connect a compatible Bluetooth heart-rate monitor to receive live readings.</p>
+            <div class="heart-reading"><strong id="heart-value">—</strong><span>BPM</span></div>
+            <div class="sensor-actions"><button id="connect-heart" class="primary-button" type="button">Connect monitor</button><button id="disconnect-heart" class="secondary-button" type="button" disabled>Disconnect</button></div>
+            <p class="sensor-status" id="heart-status">No heart-rate monitor connected.</p>
+            <p class="small-note">Requires a compatible Bluetooth heart-rate monitor and a browser that supports Web Bluetooth. This app cannot measure your pulse by itself.</p>
+          </article>
+        </section>
       </div>
-      <p class="eyebrow">WELCOME TO FITNESSME</p>
-      <h1>Small steps.<br><span>Steady habits.</span></h1>
-      <p class="welcome-copy">A calmer space to keep up with movement, water breaks and everyday wellbeing.</p>
-      <button class="primary-button welcome-button" id="enter-app" type="button">Let's get started <span aria-hidden="true">→</span></button>
-      <p class="welcome-footnote">No account needed · Your entries stay on this device</p>
-    </section>
+    </div>
 
-    <section class="dashboard" id="dashboard" hidden>
-      <div class="dashboard-heading">
-        <div>
-          <p class="eyebrow">YOUR WELLNESS SPACE</p>
-          <h1>One day at a time.</h1>
-          <p class="dashboard-intro">Choose a small habit to check in with. More tools will appear as you go.</p>
-        </div>
-        <div class="progress-pill"><span class="progress-dot"></span><span id="progress-label">1 of 3 tools</span></div>
-      </div>
-
-      <div class="tool-stack">
-        <article class="tool-card steps-card">
-          <div class="card-heading"><span class="icon icon-steps">👟</span><span class="badge">MOVEMENT</span></div>
-          <h2>Step counter</h2>
-          <p class="muted">Keep your phone with you and start a session. Counting works while this page stays open.</p>
-          <div class="big-reading"><strong id="steps-value">0</strong><span>steps today</span></div>
-          <div class="sensor-actions">
-            <button id="start-steps" class="primary-button" type="button">▶ Start counting</button>
-            <button id="stop-steps" class="secondary-button" type="button" disabled>Pause</button>
-          </div>
-          <p class="sensor-status" id="steps-status">Step sensor is off.</p>
-          <p class="small-note">Experimental estimate from your phone's motion sensor. It may miss or miscount steps.</p>
-        </article>
-
-        <div class="reveal-row" id="reveal-water-row">
-          <span class="reveal-line"></span>
-          <button class="reveal-button" id="show-water-stage" type="button">Show the next tool <span aria-hidden="true">↓</span></button>
-          <span class="reveal-line"></span>
-        </div>
-
-        <article class="tool-card water-card" id="water-stage" hidden>
-          <div class="card-heading"><span class="icon icon-water">💧</span><span class="badge">HYDRATION</span></div>
-          <h2>Drink water</h2>
-          <p class="muted">Keep a simple count of the glasses you've had today.</p>
-          <div class="water-reading"><strong id="water-value">0</strong><span>glasses today</span></div>
-          <div class="water-actions">
-            <button id="add-water" class="primary-button" type="button">＋ Add a glass</button>
-            <button id="remove-water" class="secondary-button" type="button">Undo</button>
-          </div>
-          <div class="reminder-box">
-            <label for="reminder-select">Reminder interval</label>
-            <select id="reminder-select">
-              <option value="0">Off</option>
-              <option value="30">Every 30 minutes</option>
-              <option value="60" selected>Every hour</option>
-              <option value="90">Every 90 minutes</option>
-              <option value="120">Every 2 hours</option>
-            </select>
-            <button id="enable-reminders" class="secondary-button" type="button">Enable reminders</button>
-            <p class="small-note" id="reminder-status">Reminders work while this page stays open.</p>
-          </div>
-        </article>
-
-        <div class="reveal-row" id="reveal-heart-row" hidden>
-          <span class="reveal-line"></span>
-          <button class="reveal-button" id="show-heart-stage" type="button">Show the final tool <span aria-hidden="true">↓</span></button>
-          <span class="reveal-line"></span>
-        </div>
-
-        <article class="tool-card heart-card" id="heart-stage" hidden>
-          <div class="card-heading"><span class="icon icon-heart">❤️</span><span class="badge">HEART RATE</span></div>
-          <h2>Heart rate monitor</h2>
-          <p class="muted">Connect a compatible Bluetooth heart-rate monitor to receive live readings.</p>
-          <div class="heart-reading"><strong id="heart-value">—</strong><span>BPM</span></div>
-          <div class="sensor-actions">
-            <button id="connect-heart" class="primary-button" type="button">Connect monitor</button>
-            <button id="disconnect-heart" class="secondary-button" type="button" disabled>Disconnect</button>
-          </div>
-          <p class="sensor-status" id="heart-status">No heart-rate monitor connected.</p>
-          <p class="small-note">Requires a compatible Bluetooth heart-rate monitor and a browser that supports Web Bluetooth. This app cannot measure your pulse by itself.</p>
-        </article>
-      </div>
-
-      <div class="privacy-note"><span aria-hidden="true">🔒</span><p>Your entries are saved in this browser on this device. There is no account or login.</p></div>
-      <button class="back-button" id="back-to-welcome" type="button">← Back to welcome</button>
-    </section>
-  </main>
-
-  <footer><strong>FitnessMe</strong><span>Move gently. Stay hydrated. Take breaks when you need them.</span></footer>
-  <div id="status-message" class="sr-only" role="status" aria-live="polite"></div>
-</body>
-</html>
+    <nav class="slide-controls" aria-label="Feature slides">
+      <button id="previous-slide" class="arrow-button" type="button" aria-label="Previous slide" disabled>←</button>
+      <div class="slide-dots"><button class="slide-dot active" data-slide="0" aria-label="Go to slide 1"></button><button class="slide-dot" data-slide="1" aria-label="Go to slide 2"></button><button class="slide-dot" data-slide="2" aria-label="Go to slide 3"></button></div>
+      <button id="next-slide" class="arrow-button" type="button" aria-label="Next slide">→</button>
+    </nav>
+    <p class="swipe-hint">SWIPE OR USE THE ARROWS TO EXPLORE</p>
+    <div class="privacy-note"><span>🔒</span><p>Your entries are saved in this browser on this device. There is no account or login.</p></div>
+    <button class="back-button" id="back-to-welcome" type="button">← Back to welcome</button>
+  </section>
+</main>
+<footer><strong>FitnessMe</strong><span>Move gently. Stay hydrated. Take breaks when you need them.</span></footer>
+<div id="status-message" class="sr-only" role="status" aria-live="polite"></div>
+</body></html>
