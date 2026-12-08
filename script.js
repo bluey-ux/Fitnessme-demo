@@ -253,3 +253,41 @@ document.querySelector("#enable-reminders").addEventListener("click", async () =
 });
 
 render();
+
+
+// PROGRESSIVE DISCLOSURE: reveal one group of tools at a time.
+const welcomeScreen = document.querySelector("#welcome-screen");
+const dashboard = document.querySelector("#dashboard");
+const waterStage = document.querySelector("#water-stage");
+const heartStage = document.querySelector("#heart-stage");
+const revealWaterRow = document.querySelector("#reveal-water-row");
+const revealHeartRow = document.querySelector("#reveal-heart-row");
+const progressLabel = document.querySelector("#progress-label");
+
+document.querySelector("#enter-app").addEventListener("click", () => {
+  welcomeScreen.hidden = true;
+  dashboard.hidden = false;
+  progressLabel.textContent = "1 of 3 tools";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+document.querySelector("#show-water-stage").addEventListener("click", () => {
+  waterStage.hidden = false;
+  revealWaterRow.hidden = true;
+  revealHeartRow.hidden = false;
+  progressLabel.textContent = "2 of 3 tools";
+  announce("Hydration tools are now available.");
+});
+
+document.querySelector("#show-heart-stage").addEventListener("click", () => {
+  heartStage.hidden = false;
+  revealHeartRow.hidden = true;
+  progressLabel.textContent = "3 of 3 tools";
+  announce("Heart rate monitor tools are now available.");
+});
+
+document.querySelector("#back-to-welcome").addEventListener("click", () => {
+  dashboard.hidden = true;
+  welcomeScreen.hidden = false;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
