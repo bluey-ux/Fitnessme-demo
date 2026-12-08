@@ -255,39 +255,57 @@ document.querySelector("#enable-reminders").addEventListener("click", async () =
 render();
 
 
-// PROGRESSIVE DISCLOSURE: reveal one group of tools at a time.
-const welcomeScreen = document.querySelector("#welcome-screen");
-const dashboard = document.querySelector("#dashboard");
-const waterStage = document.querySelector("#water-stage");
-const heartStage = document.querySelector("#heart-stage");
-const revealWaterRow = document.querySelector("#reveal-water-row");
-const revealHeartRow = document.querySelector("#reveal-heart-row");
-const progressLabel = document.querySelector("#progress-label");
-
+// SLIDE NAVIGATION: buttons, dots, keyboard and touch/trackpad scrolling.
+const slideTrack = document.querySelector("#slide-track");
+const slides = [...document.querySelectorAll(".feature-slide")];
+const dots = [...document.querySelectorAll(".slide-dot")];
+const previousButton = document.querySelector("#previous-slide");
+const nextButton = document.querySelector("#next-slide");
+const slideHeadings = [
+  ["Move a little.", "Every small step counts. Start with a gentle movement check-in."],
+  ["Refresh yourself.", "A small water break can be a lovely moment to pause."],
+  ["Check in with you.", "Connect a compatible monitor if you want to view a heart-rate reading."]
+];
+let currentSlide = 0;
+function goToSlide(index) {
+  currentSlide = Math.max(0, Math.min(slides.length - 1, index));
+  slideTrack.scrollTo({ left: slides[currentSlide].offsetLeft - slides[0].offsetLeft, behavior: "smooth" });
+  updateSlideControls();
+}
+function updateSlideControls() {
+  dots.forEach((dot, index) => {
+    dot.classList.toggle("active", index === currentSlide);
+    dot.setAttribute("aria-current", index === currentSlide ? "step" : "false");
+  });
+  previousButton.disabled = currentSlide === 0;
+  nextButton.disabled = currentSlide === slides.length - 1;
+  document.querySelector("#progress-label").textContent = String(currentSlide + 1).padStart(2, "0") + " / 03";
+  document.querySelector("#slide-heading").textContent = slideHeadings[currentSlide][0];
+  document.querySelector("#slide-intro").textContent = slideHeadings[currentSlide][1];
+}
 document.querySelector("#enter-app").addEventListener("click", () => {
-  welcomeScreen.hidden = true;
-  dashboard.hidden = false;
-  progressLabel.textContent = "1 of 3 tools";
+  document.querySelector("#welcome-screen").hidden = true;
+  document.querySelector("#dashboard").hidden = false;
+  goToSlide(0);
   window.scrollTo({ top: 0, behavior: "smooth" });
 });
-
-document.querySelector("#show-water-stage").addEventListener("click", () => {
-  waterStage.hidden = false;
-  revealWaterRow.hidden = true;
-  revealHeartRow.hidden = false;
-  progressLabel.textContent = "2 of 3 tools";
-  announce("Hydration tools are now available.");
+previousButton.addEventListener("click", () => goToSlide(currentSlide - 1));
+nextButton.addEventListener("click", () => goToSlide(currentSlide + 1));
+dots.forEach(dot => dot.addEventListener("click", () => goToSlide(Number(dot.dataset.slide))));
+slideTrack.addEventListener("scroll", () => {
+  const nearest = Math.round(slideTrack.scrollLeft / slideTrack.clientWidth);
+  if (nearest !== currentSlide && nearest >= 0 && nearest < slides.length) {
+    currentSlide = nearest;
+    updateSlideControls();
+  }
+}, { passive: true });
+document.addEventListener("keydown", event => {
+  if (document.querySelector("#dashboard").hidden) return;
+  if (event.key === "ArrowRight") goToSlide(currentSlide + 1);
+  if (event.key === "ArrowLeft") goToSlide(currentSlide - 1);
 });
-
-document.querySelector("#show-heart-stage").addEventListener("click", () => {
-  heartStage.hidden = false;
-  revealHeartRow.hidden = true;
-  progressLabel.textContent = "3 of 3 tools";
-  announce("Heart rate monitor tools are now available.");
-});
-
 document.querySelector("#back-to-welcome").addEventListener("click", () => {
-  dashboard.hidden = true;
-  welcomeScreen.hidden = false;
+  document.querySelector("#dashboard").hidden = true;
+  document.querySelector("#welcome-screen").hidden = false;
   window.scrollTo({ top: 0, behavior: "smooth" });
 });
